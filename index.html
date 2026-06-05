@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evan H. Pardede — Naval Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0d2137;
+      --blue:  #1a4a7a;
+      --sand:  #b8936a;
+      --off:   #f6f5f2;
+      --white: #ffffff;
+      --text:  #1a1a1a;
+      --muted: #666666;
+      --line:  #e0ddd8;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text); background: var(--white); font-size: 15px; line-height: 1.7; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV — fixed, dark, works over hero and page */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10, 22, 38, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 0 2.5rem; height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-name { font-weight: 600; font-size: 0.85rem; color: white; letter-spacing: 0.04em; }
+    nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+    nav ul a { font-size: 0.82rem; color: rgba(255,255,255,0.65); font-weight: 500; }
+    nav ul a:hover { color: white; text-decoration: none; }
+    .btn-cv {
+      font-size: 0.78rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 100px;
+      padding: 0.3rem 0.9rem; color: white; white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-cv:hover { background: rgba(255,255,255,0.15); border-color: white; text-decoration: none; }
+
+    /* HERO — full bleed photo */
+    #hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column; padding-top: 56px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0; background: rgb(52,52,52);
+      overflow: hidden;
+    }
+    .hero-bg img {
+      position: absolute;
+      top: 5%; left: 50%; transform: translateX(-50%);
+      height: 145%; width: auto;
+      filter: grayscale(1) brightness(0.75);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(52,52,52,0.96) 0%, rgba(52,52,52,0.25) 22%, rgba(52,52,52,0.25) 78%, rgba(52,52,52,0.96) 100%),
+        linear-gradient(to bottom, rgba(52,52,52,1) 0%, rgba(52,52,52,0.5) 15%, rgba(52,52,52,0) 35%, rgba(52,52,52,0.7) 80%, rgba(52,52,52,1) 100%);
+    }
+    .hero-content {
+      flex: 1; position: relative; z-index: 1;
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      padding: 2rem 2.5rem 2.5rem;
+    }
+    .hero-tagline-block { text-align: right; }
+    .hero-label-small {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      margin-bottom: 0.5rem;
+    }
+    .hero-tagline {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 700; color: white; line-height: 1.2;
+      margin-bottom: 0;
+    }
+
+    /* SECTIONS */
+    .section { padding: 4rem 2.5rem; max-width: 900px; margin: 0 auto; border-bottom: 1px solid var(--line); }
+    .section:last-of-type { border-bottom: none; }
+    .section-title {
+      font-family: var(--serif); font-size: 1.6rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 2.5rem;
+    }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+    .exp-item {}
+    .exp-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 0.15rem;
+    }
+    .exp-company { font-weight: 600; font-size: 0.98rem; color: var(--text); }
+    .exp-date { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+    .exp-role { font-size: 0.88rem; color: var(--blue); font-weight: 500; margin-bottom: 0.15rem; }
+    .exp-location { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .exp-desc { font-size: 0.83rem; color: var(--muted); font-style: italic; margin-bottom: 0.8rem; line-height: 1.6; }
+    .exp-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+    .exp-bullets li {
+      font-size: 0.88rem; line-height: 1.7; color: var(--text);
+      padding-left: 1rem; position: relative;
+    }
+    .exp-bullets li::before {
+      content: ''; position: absolute; left: 0; top: 0.62em;
+      width: 4px; height: 4px; border-radius: 50%; background: var(--sand);
+    }
+
+    /* PROJECTS */
+    #projects { background: var(--off); max-width: 100%; padding: 4rem 0; }
+    #projects .inner { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
+    .proj-list { display: flex; flex-direction: column; gap: 2rem; }
+    .proj-item {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 6px; padding: 1.75rem;
+    }
+    .proj-title { font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 0.75rem; line-height: 1.5; }
+    .proj-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+    .proj-bullets li {
+      font-size: 0.88rem; line-height: 1.7; color: var(--text);
+      padding-left: 1rem; position: relative;
+    }
+    .proj-bullets li::before {
+      content: ''; position: absolute; left: 0; top: 0.62em;
+      width: 4px; height: 4px; border-radius: 50%; background: var(--sand);
+    }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .proj-tag {
+      font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line);
+      border-radius: 3px; padding: 0.15rem 0.55rem; font-weight: 500;
+    }
+    strong.hi { font-weight: 700; color: var(--navy); }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;
+    }
+    .skill-group-title {
+      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted);
+      border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; margin-bottom: 0.75rem;
+    }
+    .skill-items { display: flex; flex-direction: column; gap: 0.35rem; }
+    .skill-items span { font-size: 0.87rem; color: var(--text); }
+
+    /* EDUCATION */
+    .edu-list { display: flex; flex-direction: column; gap: 1.75rem; }
+    .edu-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+    .edu-school { font-weight: 600; font-size: 0.98rem; margin-bottom: 0.15rem; }
+    .edu-degree { font-size: 0.87rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .edu-gpa {
+      font-size: 0.78rem; font-weight: 600; color: var(--navy);
+      border: 1px solid var(--navy); padding: 0.1rem 0.45rem; border-radius: 3px;
+    }
+    .edu-right { text-align: right; }
+    .edu-date { font-size: 0.82rem; color: var(--muted); }
+    .edu-loc { font-size: 0.78rem; color: var(--line); margin-top: 0.2rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.8);
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+    }
+    footer h2 {
+      font-family: var(--serif); font-size: 2rem; font-weight: 700;
+      color: var(--white); margin-bottom: 1.25rem;
+    }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 2rem; margin-bottom: 2.5rem; }
+    .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.6); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1px; }
+    .footer-links a:hover { color: var(--white); text-decoration: none; }
+    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; }
+
+    /* MOBILE */
+    @media (max-width: 640px) {
+      nav { padding: 0 1.25rem; }
+      nav ul { gap: 0.75rem; }
+      nav ul li:not(:last-child) { display: none; }
+      .hero-content { padding: 1.5rem 1.25rem 2rem; }
+      .hero-tagline-block { text-align: left; }
+      .section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      #projects .inner { padding: 0 1.25rem; }
+      footer { padding: 3rem 1.25rem; }
+      .edu-item { flex-direction: column; }
+      .edu-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Evan H. Pardede</span>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="CV_ATS_Evan_Hastia.pdf" download="Evan_Pardede_CV.pdf" class="btn-cv">Download CV</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg">
+    <img src="photo.png" alt="" aria-hidden="true" />
+  </div>
+  <div class="hero-content">
+    <div class="hero-tagline-block">
+      <p class="hero-label-small">Naval Architect &nbsp;·&nbsp; Class of 2026</p>
+      <h1 class="hero-tagline">Evan H. Pardede</h1>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <span class="exp-company">PT. PLN Indonesia Power UBP Priok</span>
+        <span class="exp-date">Jan 2025 – Feb 2025</span>
+      </div>
+      <div class="exp-role">Mechanical Division Intern</div>
+      <div class="exp-location">Jakarta, Indonesia</div>
+      <p class="exp-desc">PT Indonesia Power is a power generation company that operates and manages Gas and Steam Power Plants (PLTGU) to support reliable electricity supply.</p>
+      <ul class="exp-bullets">
+        <li>Assisted mechanical engineers in maintenance and inspection activities of power plant equipment and supporting systems.</li>
+        <li>Observed preventive and corrective maintenance procedures to ensure equipment reliability and operational efficiency.</li>
+        <li>Supported technical documentation, maintenance records, and field observations in accordance with plant operational standards.</li>
+        <li>Applied occupational health and safety principles while working in an industrial power generation environment.</li>
+        <li>Gained practical understanding of mechanical systems, industrial maintenance workflows, and power plant operations.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <span class="exp-company">PT. Biro Klasifikasi Indonesia (Persero)</span>
+        <span class="exp-date">Aug 2024 – Sep 2024</span>
+      </div>
+      <div class="exp-role">Classification Survey Intern</div>
+      <div class="exp-location">Cirebon, Jawa Barat</div>
+      <p class="exp-desc">Indonesia's national classification body, classifying commercial vessels and executing statutory surveys and certification on behalf of the Indonesian Government.</p>
+      <ul class="exp-bullets">
+        <li>Conducted Annual, Periodic, Special, and Non-Periodic surveys per BKI Rules and Regulations, documenting findings across multiple vessel types and operational conditions.</li>
+        <li>Interpreted hull, machinery, and refrigeration class notations (BKI Part 0) and tracked the full certificate issuance workflow from survey initiation to class mark assignment.</li>
+        <li>Supported BKI surveyors in structural, machinery, mooring, and refrigeration inspections, applying naval architecture knowledge to live regulatory vessel assessment.</li>
+        <li>Mapped Load Line, ISM Code, and ISPS Code compliance frameworks, building understanding of Indonesia's statutory maritime safety and certification requirements.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <span class="exp-company">PT. Dok &amp; Perkapalan Kodja Bahari (Persero) — Galangan Jakarta II</span>
+        <span class="exp-date">Jul 2023 – Aug 2023</span>
+      </div>
+      <div class="exp-role">Shipyard Engineering Intern</div>
+      <div class="exp-location">Jakarta</div>
+      <p class="exp-desc">State-owned shipyard specializing in ship construction, repair, and docking.</p>
+      <ul class="exp-bullets">
+        <li>Managed end-to-end repair cycles for 6 vessels, coordinating docking plans, repair lists, and undocking clearance in collaboration with the production planning division (Renwas).</li>
+        <li>Performed hull fabrication tasks including plate cutting, SMAW welding, sandblasting, and anti-corrosion coating, applying structural knowledge in a live repair environment.</li>
+        <li>Analyzed shell expansion drawings and coordinated stock block arrangement during KMP Windu Karsa Pratama docking, reinforcing precision in structural load positioning.</li>
+        <li>Implemented QHSE standards across shipyard operations, conducting safety inspections and UT testing to ensure compliance with maritime safety protocols.</li>
+        <li>Inspected CPP blade and shaft systems during active vessel maintenance, gaining direct exposure to propulsion system components and shipyard inspection procedures.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <span class="exp-company">Senat Mahasiswa Fakultas Teknik, Universitas Diponegoro</span>
+        <span class="exp-date">Jan 2022 – Dec 2022</span>
+      </div>
+      <div class="exp-role">Staff of Advocacy</div>
+      <div class="exp-location">Semarang, Jawa Tengah</div>
+      <ul class="exp-bullets">
+        <li>Bridged student aspirations to faculty leadership on academic and welfare issues.</li>
+        <li>Coordinated advocacy programs impacting student welfare across the Faculty of Engineering.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="inner">
+    <h2 class="section-title" style="margin-bottom:2rem;">Projects</h2>
+    <div class="proj-list">
+
+      <div class="proj-item">
+        <p class="proj-title">Final Thesis: Effect of Joint Type and Polarity Variation in SMAW Welding on Bending Strength and Impact Toughness of ASTM A36 Low Carbon Steel</p>
+        <ul class="proj-bullets">
+          <li>Tested DC+/DC− polarity across 3 joint types on ASTM A36 steel to find optimal SMAW parameters for naval structural use.</li>
+          <li>Achieved <strong class="hi">892 MPa</strong> bending strength (DC−/V-groove) and <strong class="hi">2.35 J/mm²</strong> impact toughness (DC+/square groove).</li>
+          <li>Published in <em>Jurnal Teknik Perkapalan</em>, Universitas Diponegoro.</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">SMAW Welding</span>
+          <span class="proj-tag">ASTM A36</span>
+          <span class="proj-tag">Mechanical Testing</span>
+          <span class="proj-tag">Published Research</span>
+        </div>
+      </div>
+
+      <div class="proj-item">
+        <p class="proj-title">Design and Performance Analysis of a Kaplan Turbine for Micro-Hydro Power Plant (PLTMH), Kradenan, Grobogan — 2025</p>
+        <ul class="proj-bullets">
+          <li>Designed a horizontal-axis Kaplan turbine (4 fixed blades) for low-head (3–10 m), high-flow (Q = 0.15 m³/s) conditions.</li>
+          <li>Modeled turbine geometry in Rhinoceros 3D and validated via CFD simulation (ANSYS Fluent) before physical prototyping.</li>
+          <li>Translated hydrological field data into a locally manufacturable design supporting rural renewable energy access.</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="proj-tag">Rhinoceros 3D</span>
+          <span class="proj-tag">ANSYS Fluent</span>
+          <span class="proj-tag">CFD</span>
+          <span class="proj-tag">Turbine Design</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div>
+      <div class="skill-group-title">Engineering Tools</div>
+      <div class="skill-items">
+        <span>AutoCAD</span>
+        <span>Rhinoceros 3D</span>
+        <span>Microsoft Office</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Naval &amp; Structural</div>
+      <div class="skill-items">
+        <span>Ship Repair &amp; Docking</span>
+        <span>Hull Fabrication</span>
+        <span>SMAW Welding</span>
+        <span>Shell Expansion Analysis</span>
+        <span>CPP Propulsion Systems</span>
+        <span>QHSE &amp; UT Testing</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Survey &amp; Compliance</div>
+      <div class="skill-items">
+        <span>BKI Classification Rules</span>
+        <span>Vessel Survey</span>
+        <span>ISM &amp; ISPS Code</span>
+        <span>Load Line Compliance</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-items">
+        <span>Indonesian — Native</span>
+        <span>English — 560 EPT (SEU UNDIP)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section">
+  <h2 class="section-title">Education</h2>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">Diponegoro University</div>
+        <div class="edu-degree">Bachelor of Naval Architecture and Ship Engineering (Teknik Perkapalan), Faculty of Engineering</div>
+        <span class="edu-gpa">GPA 2.90 / 4.00</span>
+      </div>
+      <div class="edu-right">
+        <div class="edu-date">Aug 2021 – May 2026</div>
+        <div class="edu-loc">Semarang, Indonesia</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">SMAN 78 Jakarta</div>
+        <div class="edu-degree">Senior High School</div>
+      </div>
+      <div class="edu-right">
+        <div class="edu-date">Jul 2018 – Jul 2021</div>
+        <div class="edu-loc">Jakarta, Indonesia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>Get in touch</h2>
+  <div class="footer-links">
+    <a href="mailto:evanpardede1612@gmail.com">evanpardede1612@gmail.com</a>
+    <a href="tel:+6281318190310">+62 813-1819-0310</a>
+    <a href="https://id.linkedin.com/in/evan-pardede-277964359" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p>Evan Hastia Parlinggoman Pardede &nbsp;·&nbsp; Jakarta Barat, Jakarta</p>
+</footer>
+
+</body>
+</html>
